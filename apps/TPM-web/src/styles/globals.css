@@ -102,11 +102,11 @@
   /* Chart cursor */
   --chart-cursor-fill: rgba(27, 94, 32, 0.08);
 
-  /* Sidebar - SPVB Dark Green */
-  --color-sidebar-background: #1B5E20;
+  /* Sidebar - Dark Navy Slate */
+  --color-sidebar-background: #0F172A;
   --color-sidebar-foreground: rgba(255, 255, 255, 0.85);
   --color-sidebar-primary: #FFFFFF;
-  --color-sidebar-primary-foreground: #1B5E20;
+  --color-sidebar-primary-foreground: #0F172A;
   --color-sidebar-accent: rgba(255, 255, 255, 0.12);
   --color-sidebar-accent-foreground: #FFFFFF;
   --color-sidebar-border: rgba(255, 255, 255, 0.12);
@@ -229,11 +229,11 @@
   /* Chart cursor */
   --chart-cursor-fill: rgba(59, 130, 246, 0.1);
 
-  /* Sidebar - Dark Green (consistent with light theme) */
-  --color-sidebar-background: #1B4332;
+  /* Sidebar - Dark Navy Slate */
+  --color-sidebar-background: #0B1120;
   --color-sidebar-foreground: rgba(255, 255, 255, 0.8);
   --color-sidebar-primary: #FFFFFF;
-  --color-sidebar-primary-foreground: #1B4332;
+  --color-sidebar-primary-foreground: #0B1120;
   --color-sidebar-accent: rgba(255, 255, 255, 0.1);
   --color-sidebar-accent-foreground: #FFFFFF;
   --color-sidebar-border: rgba(255, 255, 255, 0.1);

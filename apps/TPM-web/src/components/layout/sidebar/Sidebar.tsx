@@ -1,87 +1,46 @@
-import { ChevronLeft, ChevronRight, X, Activity } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { useUIStore } from '@/stores/uiStore';
+import { ChevronLeft, ChevronRight, X, Activity } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useUIStore } from "@/stores/uiStore";
 import {
   sidebarConfig,
   getSidebarColors,
   getSidebarBgColor,
-} from '@/config/sidebarConfig';
-import { useSidebarCollapse } from '@/hooks/useSidebarCollapse';
-import { useNavigation } from '@/hooks/useNavigation';
-import { SidebarSection } from './SidebarSection';
-import { SidebarUser } from './SidebarUser';
-
-// ============================================================================
-// WAVE PATTERN SVG - Theme-aware background
-// ============================================================================
-const WavePattern = ({ isDark: _isDark }: { isDark: boolean }) => {
-  // Both themes now use white strokes
-  const strokeColor = 'white';
-  return (
-    <svg
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      preserveAspectRatio="xMidYMid slice"
-      style={{ opacity: 0.06 }}
-    >
-      <defs>
-        <pattern
-          id="wave-pattern"
-          x="0"
-          y="0"
-          width="120"
-          height="24"
-          patternUnits="userSpaceOnUse"
-        >
-          <path
-            d="M0 12 Q 30 4, 60 12 T 120 12"
-            fill="none"
-            stroke={strokeColor}
-            strokeWidth={1}
-          />
-          <path
-            d="M0 20 Q 30 12, 60 20 T 120 20"
-            fill="none"
-            stroke={strokeColor}
-            strokeWidth={0.5}
-            opacity={0.5}
-          />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#wave-pattern)" />
-    </svg>
-  );
-};
+} from "@/config/sidebarConfig";
+import { useSidebarCollapse } from "@/hooks/useSidebarCollapse";
+import { useNavigation } from "@/hooks/useNavigation";
+import { SidebarSection } from "./SidebarSection";
+import { SidebarUser } from "./SidebarUser";
 
 // ============================================================================
 // STATUS SECTION
 // ============================================================================
 interface StatusSectionProps {
   colors: ReturnType<typeof getSidebarColors>;
-  language: 'vi' | 'en';
+  language: "vi" | "en";
 }
 
 const StatusSection = ({ colors, language }: StatusSectionProps) => {
   const statusItems = sidebarConfig.footer.statusItems || [];
 
-  const getStatusColor = (status: 'online' | 'offline' | 'syncing') => {
+  const getStatusColor = (status: "online" | "offline" | "syncing") => {
     switch (status) {
-      case 'online':
+      case "online":
         return colors.statusOnline;
-      case 'offline':
+      case "offline":
         return colors.statusOffline;
-      case 'syncing':
+      case "syncing":
         return colors.statusSyncing;
     }
   };
 
-  const getStatusText = (status: 'online' | 'offline' | 'syncing') => {
+  const getStatusText = (status: "online" | "offline" | "syncing") => {
     switch (status) {
-      case 'online':
-        return language === 'vi' ? 'Trực tuyến' : 'Online';
-      case 'offline':
-        return language === 'vi' ? 'Ngoại tuyến' : 'Offline';
-      case 'syncing':
-        return language === 'vi' ? 'Đang đồng bộ' : 'Syncing';
+      case "online":
+        return language === "vi" ? "Trực tuyến" : "Online";
+      case "offline":
+        return language === "vi" ? "Ngoại tuyến" : "Offline";
+      case "syncing":
+        return language === "vi" ? "Đang đồng bộ" : "Syncing";
     }
   };
 
@@ -100,17 +59,20 @@ const StatusSection = ({ colors, language }: StatusSectionProps) => {
           className="text-[10px] font-semibold uppercase tracking-wider"
           style={{ color: colors.textSubtle }}
         >
-          {language === 'vi' ? 'Trạng thái' : 'Status'}
+          {language === "vi" ? "Trạng thái" : "Status"}
         </span>
       </div>
       <div className="space-y-1">
         {statusItems.map((item) => (
           <div key={item.label} className="flex items-center justify-between">
-            <span className="text-xs font-medium" style={{ color: colors.textMuted }}>
+            <span
+              className="text-xs font-medium"
+              style={{ color: colors.textMuted }}
+            >
               {item.label}
             </span>
             <div className="flex items-center gap-1">
-              {item.status !== 'syncing' && (
+              {item.status !== "syncing" && (
                 <div
                   className="w-1.5 h-1.5 rounded-full"
                   style={{ backgroundColor: getStatusColor(item.status) }}
@@ -118,10 +80,14 @@ const StatusSection = ({ colors, language }: StatusSectionProps) => {
               )}
               <span
                 className={cn(
-                  'text-[11px] font-medium',
-                  item.status === 'syncing' && 'font-mono'
+                  "text-[11px] font-medium",
+                  item.status === "syncing" && "font-mono",
                 )}
-                style={{ color: item.value ? colors.textSubtle : getStatusColor(item.status) }}
+                style={{
+                  color: item.value
+                    ? colors.textSubtle
+                    : getStatusColor(item.status),
+                }}
               >
                 {item.value || getStatusText(item.status)}
               </span>
@@ -146,7 +112,7 @@ export function Sidebar({ isMobileOpen = false, onMobileClose }: SidebarProps) {
   const { toggleSection, isSectionExpanded } = useSidebarCollapse();
   const { isActive } = useNavigation();
 
-  const isDark = theme === 'dark';
+  const isDark = theme === "dark";
   const colors = getSidebarColors(isDark);
   const sidebarBgColor = getSidebarBgColor(isDark);
   const sidebarCollapsed = !sidebarOpen;
@@ -156,9 +122,8 @@ export function Sidebar({ isMobileOpen = false, onMobileClose }: SidebarProps) {
 
   const sidebarContent = (
     <>
-      {/* Wave Pattern Background */}
+      {/* Subtle Gradient Overlay */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <WavePattern isDark={isDark} />
         <div
           className="absolute inset-0"
           style={{ background: colors.overlayGradient }}
@@ -173,7 +138,11 @@ export function Sidebar({ isMobileOpen = false, onMobileClose }: SidebarProps) {
         {!sidebarCollapsed ? (
           <>
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <img src="/logo.png" alt="" className="h-7 w-7 shrink-0 object-contain" />
+              <img
+                src="/logo.png"
+                alt=""
+                className="h-7 w-7 shrink-0 object-contain"
+              />
               <div className="flex flex-col min-w-0">
                 <span
                   className="text-xs font-semibold tracking-tight"
@@ -199,7 +168,7 @@ export function Sidebar({ isMobileOpen = false, onMobileClose }: SidebarProps) {
                 e.currentTarget.style.color = colors.text;
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.backgroundColor = "transparent";
                 e.currentTarget.style.color = colors.textMuted;
               }}
             >
@@ -234,7 +203,7 @@ export function Sidebar({ isMobileOpen = false, onMobileClose }: SidebarProps) {
       {/* Navigation */}
       <nav className="relative z-10 flex-1 overflow-y-auto py-2 px-2 scrollbar-hide">
         {sections.map((section, idx) => (
-          <div key={section.id} className={idx > 0 ? 'mt-3' : ''}>
+          <div key={section.id} className={idx > 0 ? "mt-3" : ""}>
             <SidebarSection
               section={section}
               isExpanded={isSectionExpanded(section.id)}
@@ -251,7 +220,9 @@ export function Sidebar({ isMobileOpen = false, onMobileClose }: SidebarProps) {
       </nav>
 
       {/* System Status */}
-      {!sidebarCollapsed && footer.showStatus && <StatusSection colors={colors} language={language} />}
+      {!sidebarCollapsed && footer.showStatus && (
+        <StatusSection colors={colors} language={language} />
+      )}
 
       {/* User Section */}
       <SidebarUser
@@ -269,8 +240,8 @@ export function Sidebar({ isMobileOpen = false, onMobileClose }: SidebarProps) {
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          'fixed left-0 top-0 z-40 h-screen hidden lg:flex flex-col',
-          'transition-all duration-200 ease-in-out'
+          "fixed left-0 top-0 z-40 h-screen hidden lg:flex flex-col",
+          "transition-all duration-200 ease-in-out",
         )}
         style={{
           width: sidebarCollapsed ? 64 : 256,
@@ -283,12 +254,12 @@ export function Sidebar({ isMobileOpen = false, onMobileClose }: SidebarProps) {
       {/* Mobile sidebar */}
       <aside
         className={cn(
-          'fixed left-0 top-0 z-50 h-screen w-64 flex flex-col lg:hidden',
-          'transition-transform duration-300'
+          "fixed left-0 top-0 z-50 h-screen w-64 flex flex-col lg:hidden",
+          "transition-transform duration-300",
         )}
         style={{
           backgroundColor: sidebarBgColor,
-          transform: isMobileOpen ? 'translateX(0)' : 'translateX(-100%)',
+          transform: isMobileOpen ? "translateX(0)" : "translateX(-100%)",
         }}
       >
         {sidebarContent}
